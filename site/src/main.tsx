@@ -5,10 +5,12 @@ import { Badge, CodeBlock, IconButton, Kbd, SearchInput, ShaderPlayground, Toast
 import { categories, registry, type ComponentDoc } from "@cobalt/ui/registry";
 import "@cobalt/ui/styles.css";
 import "./site.css";
+import "./launcher/launcher.css";
 import { previews, Logo } from "./previews";
 import { FoundationsPage } from "./pages/foundations";
 import { ResearchPage } from "./pages/research";
 import { TemplatesPage } from "./pages/templates";
+import HomePage from "./launcher/HomePage";
 
 /** Previews that need the full content width. */
 const WIDE = new Set([
@@ -22,9 +24,9 @@ const WIDE = new Set([
   "DocNavSection", "FooterMega", "ChangelogEntry", "MegaMenu",
 ]);
 
-type View = "components" | "foundations" | "shader" | "sections" | "templates" | "research";
+type UiView = "components" | "foundations" | "shader" | "sections" | "templates" | "research";
 
-const NAV: { id: View; label: string }[] = [
+const NAV: { id: UiView; label: string }[] = [
   { id: "components", label: "Components" },
   { id: "foundations", label: "Foundations" },
   { id: "shader", label: "Shader" },
@@ -36,18 +38,36 @@ const NAV: { id: View; label: string }[] = [
 const total = registry.length;
 const newCount = registry.filter((d) => d.isNew).length;
 
-function parseHash(hash: string): { view: View; rest: string } {
-  const raw = hash.replace(/^#\/?/, "");
-  const [head, ...parts] = raw.split("/");
-  if (head === "foundations") return { view: "foundations", rest: "" };
-  if (head === "shader") return { view: "shader", rest: "" };
-  if (head === "sections") return { view: "sections", rest: parts.join("/") };
-  if (head === "templates") return { view: "templates", rest: parts[0] || "launcher" };
-  if (head === "research") return { view: "research", rest: "" };
-  if (head === "components") return { view: "components", rest: parts.join("/") };
-  // Legacy component deep links: #/button
-  if (head && NAV.every((n) => n.id !== head)) return { view: "components", rest: raw };
-  return { view: "components", rest: "" };
+type Route =
+  | { kind: "home" }
+  | { kind: "ui"; view: UiView; rest: string };
+
+function parseHash(hash: string): Route {
+  // Marketing section anchors (#features, #waitlist, #top) stay on the homepage.
+  // Routed views always use the #/… form.
+  if (!hash || hash === "#" || !hash.startsWith("#/")) return { kind: "home" };
+
+  const raw = hash.slice(2).replace(/\/$/, "");
+  if (!raw || raw === "home") return { kind: "home" };
+
+  // UI kit lives under #/ui/...
+  let path = raw;
+  if (path === "ui" || path.startsWith("ui/")) {
+    path = path === "ui" ? "components" : path.slice(3);
+  }
+
+  const [head, ...parts] = path.split("/");
+  if (head === "foundations") return { kind: "ui", view: "foundations", rest: "" };
+  if (head === "shader") return { kind: "ui", view: "shader", rest: "" };
+  if (head === "sections") return { kind: "ui", view: "sections", rest: parts.join("/") };
+  if (head === "templates") return { kind: "ui", view: "templates", rest: parts[0] || "launcher" };
+  if (head === "research") return { kind: "ui", view: "research", rest: "" };
+  if (head === "components") return { kind: "ui", view: "components", rest: parts.join("/") };
+  // Legacy component deep links: #/button → UI kit
+  if (head && NAV.every((n) => n.id !== head)) {
+    return { kind: "ui", view: "components", rest: raw.startsWith("ui/") ? parts.join("/") || head : raw };
+  }
+  return { kind: "home" };
 }
 
 function useTheme() {
@@ -86,7 +106,7 @@ function ComponentCard({ doc, highlighted }: { doc: ComponentDoc; highlighted: b
       <header className="g-card-head">
         <div>
           <h3 id={`${doc.slug}-title`} className="g-card-title">
-            <a href={`#/components/${doc.slug}`}>{doc.name}</a>
+            <a href={`#/ui/components/${doc.slug}`}>{doc.name}</a>
             {doc.isNew && <Badge tone="accent">New</Badge>}
           </h3>
           <p className="g-card-desc">{doc.description}</p>
@@ -164,11 +184,11 @@ function ComponentsView({ focusSlug, categoryFilter }: { focusSlug: string; cate
         </div>
         {grouped.map(({ cat, docs }) => (
           <div key={cat} className="g-index-group">
-            <a className="g-index-cat" href={`#/components/${cat.toLowerCase()}`}>{cat}<span>{docs.length}</span></a>
+            <a className="g-index-cat" href={`#/ui/components/${cat.toLowerCase()}`}>{cat}<span>{docs.length}</span></a>
             <ul>
               {docs.map((d) => (
                 <li key={d.slug}>
-                  <a href={`#/components/${d.slug}`} aria-current={focusSlug === d.slug ? "location" : undefined}>
+                  <a href={`#/ui/components/${d.slug}`} aria-current={focusSlug === d.slug ? "location" : undefined}>
                     {d.name}
                     {d.isNew && <span className="g-dot" aria-label="new" />}
                   </a>
@@ -229,21 +249,17 @@ function ComponentsView({ focusSlug, categoryFilter }: { focusSlug: string; cate
   );
 }
 
-function App() {
-  const [theme, setTheme] = useTheme();
-  const [{ view, rest }, setRoute] = useState(() => parseHash(location.hash));
-
-  useEffect(() => {
-    const onHash = () => setRoute(parseHash(location.hash));
-    addEventListener("hashchange", onHash);
-    return () => removeEventListener("hashchange", onHash);
-  }, []);
-
+function UiKitApp({ view, rest, theme, setTheme }: {
+  view: UiView;
+  rest: string;
+  theme: "dark" | "light";
+  setTheme: (t: "dark" | "light") => void;
+}) {
   return (
-    <Toaster>
+    <>
       <a className="g-skip" href="#main">Skip to content</a>
       <header className="g-header">
-        <a className="g-brand" href="#/components" aria-label="cobalt UI, components">
+        <a className="g-brand" href="#/" aria-label="cobalt home">
           <Logo />
           <span className="g-brand-tag">UI</span>
         </a>
@@ -251,7 +267,7 @@ function App() {
           {NAV.map((item) => (
             <a
               key={item.id}
-              href={`#/${item.id}`}
+              href={`#/ui/${item.id}`}
               aria-current={view === item.id ? "page" : undefined}
             >
               {item.label}
@@ -292,6 +308,32 @@ function App() {
         <main id="main" className="g-main g-main-solo">
           <ResearchPage />
         </main>
+      )}
+    </>
+  );
+}
+
+function App() {
+  const [theme, setTheme] = useTheme();
+  const [route, setRoute] = useState(() => parseHash(location.hash));
+
+  useEffect(() => {
+    const onHash = () => setRoute(parseHash(location.hash));
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    document.title = route.kind === "home" ? "cobalt — All your games, one launcher" : "cobalt UI";
+    window.scrollTo(0, 0);
+  }, [route.kind]);
+
+  return (
+    <Toaster>
+      {route.kind === "home" ? (
+        <HomePage />
+      ) : (
+        <UiKitApp view={route.view} rest={route.rest} theme={theme} setTheme={setTheme} />
       )}
     </Toaster>
   );
