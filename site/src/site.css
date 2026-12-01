@@ -170,13 +170,6 @@ a { color: var(--ui-accent-text); }
 .pv-dropzone { display: grid; place-items: center; width: 100%; max-width: 320px; height: 110px; border-radius: 12px; border: 1px dashed var(--ui-border-strong); color: var(--ui-text-muted); font-size: 13px; user-select: none; }
 .pv-link { color: var(--ui-accent-text); font-weight: 500; }
 
-/* Template page shells (wired by parent routing) */
-.tpl-page {
-  min-height: 100%;
-  background: var(--ui-bg);
-  color: var(--ui-text);
-  font-family: var(--ui-font-sans);
-}
 @media (max-width: 560px) {
   .g-preview { margin: 10px; padding: 20px 12px; }
   .pv-display { font-size: 24px; }
@@ -300,7 +293,12 @@ a { color: var(--ui-accent-text); }
   border-top: 1px solid var(--ui-border-subtle);
   background: var(--ui-bg);
 }
-.tpl-page { min-height: 60vh; background: var(--ui-bg); color: var(--ui-text); }
+.tpl-page {
+  min-height: 60vh;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: var(--ui-font-sans);
+}
 .tpl-hero-wrap { position: relative; overflow: hidden; }
 .tpl-hero-shader { opacity: 0.55; }
 .tpl-hero-wrap .ui-hero { position: relative; z-index: 1; background: transparent; }
