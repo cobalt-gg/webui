@@ -12,6 +12,9 @@ export const categories = [
   "Data",
   "Layout",
   "Launcher",
+  "Brand",
+  "Marketing",
+  "Sections",
 ] as const;
 
 export type Category = (typeof categories)[number];
@@ -196,6 +199,47 @@ export const registry: ComponentDoc[] = [
   c("FriendRow", "Launcher", "Friend with presence and current activity.", '<FriendRow name="Nova" status="playing" activity="Skyhaven" />', "Status is written out, not only shown as a dot.", [["name / avatar", "string"], ["status", "presence"], ["activity / actions", "ReactNode"]], ["friends", "social"], NEW),
   c("AchievementCard", "Launcher", "Locked, in-progress or unlocked achievement.", '<AchievementCard title="First flight" unlocked rarity={4.2} />', "Locked/unlocked state is announced in the title.", [["title / description / icon", "ReactNode"], ["unlocked / unlockedAt", "state"], ["progress", "{ value, max }"], ["rarity", "% of players"]], ["trophy"], NEW),
   c("TitleBar", "Launcher", "Frameless desktop window chrome.", '<TitleBar title={<Logo />} platform="windows" onClose={…} />', "Window buttons are labelled; the bar is a drag region in Electron/Tauri.", [["title / center", "ReactNode"], ["platform", "windows | mac"], ["maximized", "boolean"], ["onMinimize / onMaximize / onClose", "() => void"]], ["electron", "window", "desktop"], NEW),
+
+  // Brand
+  c("CobaltLogo", "Brand", "Official mark, lockup or stacked wordmark from brand.cobalt geometry.", '<CobaltLogo variant="lockup" height={28} />', "role=img with an accessible name; decorative when nested in a labelled link.", [["variant", "mark | lockup | stacked"], ["tone", "current | white | graphite | cobalt | cobalt-light"], ["height", "px"], ["product", "optional product word"]], ["logo", "wordmark"], NEW),
+  c("ProductBrand", "Brand", "cobalt + product word lockup (Launcher, ID, Stream…).", '<ProductBrand product="Launcher" />', "Accessible name includes the product.", [["product", "Launcher | ID | Stream | GameTools | Admin"]], ["logo", "ecosystem"], NEW),
+  c("GrainGradientBackground", "Brand", "Signature Cobalt Grain Gradient wave with presets, masking and reduced-motion fallback.", '<GrainGradientBackground preset="hero" />', "Decorative; aria-hidden when used without content children. Suspends offscreen and respects prefers-reduced-motion.", [["preset", "signature | ambient | hero | horizon | spotlight | monochrome | light | static"], ["mask", "fade/vignette/horizon/spotlight"], ["speed / opacity / colors", "shader controls"]], ["shader", "background", "paper"], NEW),
+  c("ShaderPlayground", "Brand", "Interactive Grain Gradient authoring with presets, controls and copy.", "<ShaderPlayground />", "Form controls are labelled; copy buttons announce success.", [["defaultPreset", "CobaltShaderPresetId"]], ["shader", "tools"], NEW),
+  c("ProductWindow", "Brand", "Desktop window chrome for product screenshots.", '<ProductWindow title="Library"><img …/></ProductWindow>', "Chrome is decorative; give the image a real alt.", [["title / toolbar", "ReactNode"], ["platform", "macos | windows"]], ["mockup", "screenshot"], NEW),
+  c("DeviceMockup", "Brand", "Desktop, laptop or phone bezel around media.", '<DeviceMockup device="laptop">…</DeviceMockup>', "Structural frame only.", [["device", "desktop | laptop | phone"]], ["device", "mockup"], NEW),
+  c("ScreenshotFrame", "Brand", "Bordered screenshot with optional caption and shadow.", '<ScreenshotFrame src="/examples/library.webp" alt="Library" />', "Requires a meaningful alt.", [["src / alt", "string"], ["caption", "ReactNode"], ["shadow", "boolean"]], ["media"], NEW),
+  c("AsciiArt", "Brand", "Monospace decorative ASCII block.", "<AsciiArt art={banner} />", "aria-hidden; do not put essential info only here.", [["art", "string"]], ["texture"], NEW),
+  c("SectionFade", "Brand", "Soft fade into the page background for section transitions.", '<SectionFade side="bottom" />', "Decorative separator.", [["side", "top | bottom | both"]], ["transition"], NEW),
+
+  // Marketing
+  c("AnnouncementBanner", "Marketing", "Top-of-site notice with optional action and dismiss.", "<AnnouncementBanner>Closed preview is open.</AnnouncementBanner>", "role=status; dismiss button is labelled.", [["tone", "neutral | accent | success | warning"], ["action", "ReactNode"], ["onDismiss", "() => void"]], ["banner"], NEW),
+  c("MegaMenu", "Marketing", "Grouped product/navigation mega menu.", "<MegaMenu label=\"Product\" groups={…} />", "Trigger exposes aria-expanded; panel uses menu roles.", [["label", "string"], ["groups", "MegaMenuGroup[]"]], ["nav"], NEW),
+  c("NewsletterForm", "Marketing", "Email capture with waitlist-friendly submit.", "<NewsletterForm onSubscribe={…} />", "Native form with labelled email field.", [["onSubscribe", "(email) => void"], ["buttonLabel / placeholder", "string"]], ["form", "waitlist"], NEW),
+  c("PlatformAvailability", "Marketing", "Windows / macOS / Linux availability badges.", "<PlatformAvailability />", "Text labels accompany icons.", [["platforms", "PlatformId[]"]], ["download", "os"], NEW),
+  c("TerminalDemo", "Marketing", "Framed terminal for developer-oriented demos.", '<TerminalDemo lines={[{prompt:\"$\", text:\"npm i @cobalt/ui\", tone:\"command\"}]} />', "Preformatted; keep content readable as plain text.", [["title", "string"], ["lines", "TerminalLine[]"]], ["developer", "cli"], NEW),
+  c("ProductShowcase", "Marketing", "Labelled frame for a product demonstration.", "<ProductShowcase title=\"Library\">…</ProductShowcase>", "Structural.", [["title", "ReactNode"]], ["demo"], NEW),
+  c("ChangelogEntry", "Marketing", "Versioned release note block.", '<ChangelogEntry version="1.2.0" title="Cloud saves">…</ChangelogEntry>', "Semantic article with heading.", [["version / date / title", "content"], ["tags", "string[]"]], ["release"], NEW),
+  c("VersionSelector", "Marketing", "Docs version dropdown.", '<VersionSelector versions={["1.0","0.9"]} />', "Native select with accessible label.", [["versions", "string[]"], ["value / onValueChange", "controlled"]], ["docs"], NEW),
+  c("StatusTimeline", "Marketing", "Service status or incident timeline.", "<StatusTimeline items={…} />", "Ordered list; status is not color-only.", [["items", "StatusTimelineItem[]"]], ["status"], NEW),
+  c("ApiTable", "Marketing", "API / props reference table.", "<ApiTable rows={…} />", "role=table with column headers.", [["rows", "ApiTableRow[]"]], ["docs", "api"], NEW),
+  c("DocSidebar", "Marketing", "Documentation sidebar navigation.", "<DocSidebar title=\"Guides\" links={…} />", "nav landmark; aria-current on the active link.", [["title", "ReactNode"], ["links", "DocSidebarLink[]"]], ["docs", "nav"], NEW),
+  c("InstallCommand", "Marketing", "One-line install command with copy.", '<InstallCommand command="npm i @cobalt/ui" />', "Copy button is labelled.", [["command", "string"]], ["developer"], NEW),
+
+  // Sections
+  c("HeroSection", "Sections", "Marketing hero with product, split, shader, editorial, bleed, terminal and release variants.", '<HeroSection variant="split" title="…" media={…} />', "Uses an h1 for the title; pair with one per page.", [["variant", "product | split | shader | editorial | bleed | terminal | release"], ["eyebrow / title / description / actions / media", "content"]], ["hero", "landing"], NEW),
+  c("FeatureSection", "Sections", "Feature grid, alternating rows, list or spotlight.", '<FeatureSection variant="grid" items={…} />', "Each feature is an article with a heading.", [["variant", "grid | alternating | list | spotlight"], ["items", "FeatureItem[]"]], ["features"], NEW),
+  c("StatsSection", "Sections", "Large metrics with optional deltas.", "<StatsSection items={…} />", "Delta trend is written, not only colored.", [["items", "StatItem[]"]], ["metrics"], NEW),
+  c("TestimonialSection", "Sections", "Quote with attribution.", '<TestimonialSection quote="…" author="…" />', "blockquote + cite.", [["quote / author / role / avatar", "content"]], ["social proof"], NEW),
+  c("PricingSection", "Sections", "Pricing cards with a highlighted plan.", "<PricingSection plans={…} />", "Plan names are headings; features are lists.", [["plans", "PricingPlan[]"]], ["pricing"], NEW),
+  c("ComparisonSection", "Sections", "Feature comparison table across plans.", "<ComparisonSection columns={…} rows={…} />", "Boolean cells announce Included / Not included.", [["columns", "ReactNode[]"], ["rows", "ComparisonRow[]"]], ["compare"], NEW),
+  c("FAQSection", "Sections", "Accordion FAQ section.", "<FAQSection items={faq} />", "Radix accordion semantics.", [["items", "AccordionItem[]"], ["multiple", "boolean"]], ["faq"], NEW),
+  c("CTASection", "Sections", "Closing call to action: centered, split or banner.", '<CTASection title="Join the waitlist" actions={…} />', "Heading + actions.", [["variant", "centered | split | banner"]], ["cta"], NEW),
+  c("DownloadSection", "Sections", "Platform download block.", "<DownloadSection platforms={…} />", "Actions should name the platform.", [["platforms", "DownloadPlatform[]"]], ["download"], NEW),
+  c("AnnouncementSection", "Sections", "Slim release/news strip.", "<AnnouncementSection label=\"New\">…</AnnouncementSection>", "Optional link wraps the strip.", [["label / href / action", "content"]], ["news"], NEW),
+  c("EditorialSection", "Sections", "Long-form rail + body layout.", "<EditorialSection title=\"Notes\" rail={…}>…</EditorialSection>", "Aside + content.", [["rail / title / eyebrow", "content"]], ["editorial"], NEW),
+  c("EcosystemSection", "Sections", "Product family cards.", "<EcosystemSection products={…} />", "Linked cards are single tab stops.", [["products", "EcosystemProduct[]"]], ["ecosystem"], NEW),
+  c("DocNavSection", "Sections", "Docs shell with sidebar and content.", "<DocNavSection sidebar={…}>…</DocNavSection>", "Sidebar is a labelled nav.", [["sidebar", "ReactNode"]], ["docs"], NEW),
+  c("FooterMega", "Sections", "Rich marketing footer with ecosystem columns.", "<FooterMega brand={…} groups={…} />", "Each column is a labelled nav.", [["brand / groups / bottom / social", "content"]], ["footer"], NEW),
 ];
 
 export const registryBySlug = Object.fromEntries(registry.map((d) => [d.slug, d]));

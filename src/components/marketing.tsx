@@ -7,7 +7,7 @@ import {
 } from "react";
 import { ChevronDown, Monitor, X } from "lucide-react";
 import { cx } from "../lib/utils";
-import { Button } from "./actions";
+import { Button, CopyButton } from "./actions";
 import { Input } from "./inputs";
 
 export type MarketingTone = "neutral" | "accent" | "success" | "warning" | "danger";
@@ -637,3 +637,26 @@ export const DocSidebar = forwardRef<HTMLElement, DocSidebarProps>(
     );
   },
 );
+
+/* ---------- Install command ---------- */
+
+export interface InstallCommandProps extends HTMLAttributes<HTMLDivElement> {
+  command: string;
+  label?: ReactNode;
+}
+
+/** One-line install command with copy. */
+export function InstallCommand({
+  command,
+  label = "Install",
+  className,
+  ...props
+}: InstallCommandProps) {
+  return (
+    <div className={cx("ui-install-command", className)} {...props}>
+      {label && <span className="ui-install-command-label">{label}</span>}
+      <code className="ui-install-command-code ui-mono">{command}</code>
+      <CopyButton value={command} label="Copy" variant="ghost" />
+    </div>
+  );
+}

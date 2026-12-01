@@ -1,11 +1,12 @@
 # cobalt UI
 
-`@cobalt/ui` is the React component library for cobalt apps, plus a gallery site that shows every component live.
+`@cobalt/ui` is the React design system for the Cobalt ecosystem: app primitives, marketing sections, brand shaders, and website templates — plus a gallery that shows everything live.
 
-- **114 components** in 10 categories: Text, Actions, Inputs, Pickers, Navigation, Overlays, Feedback, Data, Layout, and Launcher. This covers everything in the previous kit plus 40 new ones, including a launcher set: PlayButton, GameCard, GameHero, DownloadItem, FriendRow, AchievementCard, and TitleBar.
-- **Look:** cobalt brand colors (warm graphite surfaces, a single cobalt accent `#3b4275`), Geist and JetBrains Mono, hairline borders, and short, flat motion. Dark theme first, with a light variant.
-- **No native pickers:** Select, ColorPicker, DatePicker and Combobox are all custom. They still support keyboard use, typeahead and form submission.
-- **Accessibility:** complex interactions use Radix UI primitives (focus traps, roving focus, menus, sliders). Each component's accessibility notes are in the gallery and in `@cobalt/ui/registry`.
+- **Components** across Text, Actions, Inputs, Pickers, Navigation, Overlays, Feedback, Data, Layout, Launcher, Brand, Marketing, and Sections — including launcher chrome and full page sections (heroes, pricing, downloads, footers).
+- **Signature background:** Paper Design `GrainGradient` wave with Cobalt brand colors, named presets (`signature`, `ambient`, `hero`, `horizon`, `spotlight`, `monochrome`, `light`, `static`), masking, reduced-motion fallbacks, and an interactive playground.
+- **Look:** Official brand.cobalt values — warm graphite surfaces, cobalt accent `#3b4275` / `#8b93c9`, Geist and JetBrains Mono, hairline borders, minimal marketing radii, short flat motion. Dark theme first, with a light variant.
+- **Templates:** Launcher home, docs shell, waitlist, ecosystem, and release notes compositions in the gallery (`#/templates`).
+- **Accessibility:** complex interactions use Radix UI primitives. Each component’s notes are in the gallery and `@cobalt/ui/registry`.
 
 ## Develop
 
@@ -60,9 +61,19 @@ Dark is the default. Set `data-ui-theme="light"` on `<html>` (or any element, fo
 :root { --ui-accent: #3b4275; --ui-radius-md: 8px; }
 ```
 
-Token groups: surfaces (`--ui-bg`, `--ui-surface*`, `--ui-control*`), borders, text, cobalt accent (`--ui-accent`, `--ui-accent-hover`, `--ui-accent-text`, `--ui-accent-soft`, `--ui-accent-border`, `--ui-focus`), status colors and their soft fills, spacing (`--ui-space-1` to `--ui-space-8`), radius, control heights, shadows, type, motion, and z-index layers. The values match the brand palette in `brand.cobalt`.
+Token groups: surfaces (`--ui-bg`, `--ui-surface*`, `--ui-control*`), borders, text, cobalt accent (`--ui-accent`, `--ui-accent-hover`, `--ui-accent-text`, `--ui-accent-soft`, `--ui-accent-border`, `--ui-focus`), status colors and their soft fills, spacing (`--ui-space-1` to `--ui-space-10`), radius (including `--ui-radius-marketing`), control heights, shadows, type, motion, containers/breakpoints, z-index layers, and shader defaults. Values match `brand.cobalt`.
 
-Overlays render into `document.body`. To keep them inside a themed region, wrap that region in `PortalContainerProvider value={element}`. All motion respects `prefers-reduced-motion`.
+```tsx
+import { GrainGradientBackground, HeroSection, CobaltLogo } from "@cobalt/ui";
+
+<GrainGradientBackground preset="hero">
+  <HeroSection variant="shader" title="All your games, one launcher." />
+</GrainGradientBackground>
+```
+
+Overlays render into `document.body`. To keep them inside a themed region, wrap that region in `PortalContainerProvider value={element}`. All motion respects `prefers-reduced-motion`. Shader animation also pauses when offscreen.
+
+Design research notes: `docs/DESIGN_RESEARCH.md`. Gallery views: Components, Foundations, Shader playground, Sections, Templates, Research.
 
 ## Structure
 

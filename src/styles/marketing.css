@@ -589,6 +589,34 @@ a.ui-doc-sidebar-link:hover {
   font-weight: var(--ui-weight-medium);
 }
 
+/* ---------- Install command ---------- */
+
+.ui-install-command {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+  flex-wrap: wrap;
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-radius: var(--ui-radius-md);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface-sunken);
+  font-family: var(--ui-font-sans);
+}
+.ui-install-command-label {
+  font: var(--ui-weight-medium) var(--ui-font-2xs) / 1 var(--ui-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-text-faint);
+}
+.ui-install-command-code {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--ui-font-sm);
+  color: var(--ui-text);
+  overflow: auto;
+  white-space: nowrap;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

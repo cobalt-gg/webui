@@ -56,14 +56,17 @@
   --ui-space-6: 32px;
   --ui-space-7: 48px;
   --ui-space-8: 64px;
+  --ui-space-9: 96px;
+  --ui-space-10: 128px;
 
-  /* radius */
+  /* radius — marketing surfaces prefer xs/sm; controls keep md */
   --ui-radius-xs: 4px;
   --ui-radius-sm: 6px;
   --ui-radius-md: 10px;
   --ui-radius-lg: 14px;
   --ui-radius-xl: 20px;
   --ui-radius-full: 999px;
+  --ui-radius-marketing: 8px;
 
   /* control heights */
   --ui-control-sm: 28px;
@@ -107,11 +110,39 @@
   --ui-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* layering and layout */
+  --ui-z-base: 0;
+  --ui-z-raised: 10;
   --ui-z-sticky: 50;
   --ui-z-overlay: 100;
   --ui-z-popover: 110;
   --ui-z-toast: 120;
+  --ui-z-shader: 0;
+  --ui-z-content: 1;
+
+  /* containers & breakpoints (match media queries in styles) */
+  --ui-container-sm: 720px;
+  --ui-container-md: 960px;
   --ui-container-width: 1120px;
+  --ui-container-xl: 1280px;
+  --ui-breakpoint-sm: 640px;
+  --ui-breakpoint-md: 860px;
+  --ui-breakpoint-lg: 1100px;
+  --ui-breakpoint-xl: 1280px;
+
+  /* marketing type extras */
+  --ui-font-display: clamp(40px, 7vw, 72px);
+  --ui-font-hero: clamp(36px, 5.5vw, 64px);
+  --ui-leading-tight: 1.05;
+  --ui-leading-snug: 1.2;
+  --ui-tracking-display: -0.035em;
+
+  /* signature shader defaults (GrainGradient / brand.cobalt hues) */
+  --ui-shader-color-1: #262b52;
+  --ui-shader-color-2: #3b4275;
+  --ui-shader-color-3: #5a63a0;
+  --ui-shader-color-4: #8b93c9;
+  --ui-shader-back: #0e0e0d;
+  --ui-shader-opacity: 0.9;
 }
 
 [data-ui-theme="light"] {

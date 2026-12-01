@@ -11,6 +11,8 @@ export default defineConfig({
     "react/jsx-runtime",
     "radix-ui",
     "lucide-react",
+    "@paper-design/shaders-react",
+    "@paper-design/shaders",
   ],
   treeshake: true,
 });

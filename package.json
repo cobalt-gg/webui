@@ -1,7 +1,7 @@
 {
   "name": "@cobalt/ui",
   "version": "1.0.0",
-  "description": "Themeable React primitives and a static component reference",
+  "description": "Cobalt design system: React primitives, marketing sections, Grain Gradient brand shaders, and website templates",
   "type": "module",
   "files": [
     "dist"
@@ -47,6 +47,7 @@
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "dependencies": {
+    "@paper-design/shaders-react": "^0.0.83",
     "lucide-react": "^1.59.0",
     "radix-ui": "^1.4.3"
   },

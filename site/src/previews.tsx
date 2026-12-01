@@ -759,6 +759,318 @@ export const previews: Record<string, () => ReactNode> = {
       <div className="pv-frame"><UI.TitleBar platform="mac" title="cobalt" /></div>
     </UI.Stack>
   ),
+
+  /* Brand */
+  CobaltLogo: () => (
+    <UI.Inline gap={5} align="center">
+      <UI.CobaltLogo variant="mark" height={28} />
+      <UI.CobaltLogo variant="lockup" height={24} />
+      <UI.CobaltLogo variant="stacked" height={48} />
+    </UI.Inline>
+  ),
+  ProductBrand: () => (
+    <UI.Stack gap={3}>
+      <UI.ProductBrand product="Launcher" height={22} />
+      <UI.ProductBrand product="ID" height={22} />
+      <UI.ProductBrand product="Stream" height={22} />
+    </UI.Stack>
+  ),
+  GrainGradientBackground: () => (
+    <div className="pv-frame" style={{ width: "100%" }}>
+      <UI.GrainGradientBackground preset="ambient" style={{ minHeight: 180, width: "100%" }} />
+    </div>
+  ),
+  ShaderPlayground: () => <div style={{ width: "100%" }}><UI.ShaderPlayground /></div>,
+  ProductWindow: () => (
+    <div style={{ width: "100%", maxWidth: 480 }}>
+      <UI.ProductWindow title="cobalt — Library">
+        <img src="/examples/library.webp" alt="Library view in the cobalt Launcher" />
+      </UI.ProductWindow>
+    </div>
+  ),
+  DeviceMockup: () => (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <UI.DeviceMockup device="laptop">
+        <img src="/examples/game.webp" alt="Game page" />
+      </UI.DeviceMockup>
+    </div>
+  ),
+  ScreenshotFrame: () => (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <UI.ScreenshotFrame src="/examples/settings.webp" alt="Settings in cobalt" caption="Settings · Appearance" />
+    </div>
+  ),
+  AsciiArt: () => (
+    <UI.AsciiArt art={`  ▄▄▄· ▄▄▄▄▄\n ▐█ ▀█ •██  \n ▄█▀▀█  ▐█.▪\n ▐█ ▪▐▌ ▐█▌·\n  ▀  ▀ ▀▀▀ `} />
+  ),
+  SectionFade: () => <div style={{ width: "100%", background: "var(--ui-surface)" }}><UI.SectionFade side="both" /></div>,
+
+  /* Marketing */
+  AnnouncementBanner: () => (
+    <div style={{ width: "100%" }}>
+      <UI.AnnouncementBanner tone="accent" action={<UI.Button size="sm">Read more</UI.Button>}>
+        Closed preview is open for a few people at a time.
+      </UI.AnnouncementBanner>
+    </div>
+  ),
+  MegaMenu: () => (
+    <UI.MegaMenu
+      label="Product"
+      groups={[
+        {
+          title: "Apps",
+          links: [
+            { label: "Launcher", href: "#", description: "Library, downloads, friends" },
+            { label: "ID", href: "#", description: "Accounts and sign-in" },
+          ],
+        },
+        {
+          title: "Developers",
+          links: [
+            { label: "GameTools", href: "#", description: "Mods and utilities" },
+            { label: "API docs", href: "#", description: "Reference and guides" },
+          ],
+        },
+      ]}
+    />
+  ),
+  NewsletterForm: () => <UI.NewsletterForm submitLabel="Join waitlist" onSubscribe={async () => {}} />,
+  PlatformAvailability: () => (
+    <UI.PlatformAvailability
+      platforms={[
+        { platform: "windows", available: true },
+        { platform: "mac", available: true },
+        { platform: "linux", available: true },
+      ]}
+    />
+  ),
+  TerminalDemo: () => (
+    <div style={{ width: "100%" }}>
+      <UI.TerminalDemo
+        lines={[
+          { prefix: "$", text: "npm i @cobalt/ui", tone: "prompt" },
+          { text: "added 3 packages in 1s", tone: "output" },
+          { prefix: "$", text: "npx cobalt doctor", tone: "prompt" },
+          { text: "All checks passed.", tone: "success" },
+        ]}
+      />
+    </div>
+  ),
+  ProductShowcase: () => (
+    <div style={{ width: "100%" }}>
+      <UI.ProductShowcase title="Library">
+        <img src="/examples/library.webp" alt="Library" />
+      </UI.ProductShowcase>
+    </div>
+  ),
+  ChangelogEntry: () => (
+    <div style={{ width: "100%" }}>
+      <UI.ChangelogEntry version="1.2.0" date="12 Nov 2026" title="Cloud saves" tags={["Launcher"]}>
+        <p className="ui-hint">Your progress syncs across every device you sign in on.</p>
+      </UI.ChangelogEntry>
+    </div>
+  ),
+  VersionSelector: () => (
+    <UI.VersionSelector
+      versions={[
+        { value: "1.0", label: "1.0", meta: "stable" },
+        { value: "0.9", label: "0.9" },
+        { value: "0.8", label: "0.8" },
+      ]}
+    />
+  ),
+  StatusTimeline: () => (
+    <div style={{ width: "100%" }}>
+      <UI.StatusTimeline
+        items={[
+          { title: "All systems normal", time: "Now", status: "complete", description: "Launcher and ID are up." },
+          { title: "Elevated download latency", time: "2h ago", status: "current", description: "Mostly recovered." },
+          { title: "Scheduled maintenance", time: "Tue 04:00 UTC", status: "upcoming" },
+        ]}
+      />
+    </div>
+  ),
+  ApiTable: () => (
+    <div style={{ width: "100%" }}>
+      <UI.ApiTable
+        rows={[
+          { name: "preset", type: "string", description: "Grain gradient preset id", required: false },
+          { name: "speed", type: "number", description: "Animation speed (0 = static)", required: false },
+          { name: "mask", type: "ShaderMask", description: "CSS mask preset", required: false },
+        ]}
+      />
+    </div>
+  ),
+  DocSidebar: () => (
+    <div style={{ width: 220 }}>
+      <UI.DocSidebar
+        groups={[
+          {
+            title: "Guides",
+            links: [
+              { label: "Install", href: "#", active: true },
+              { label: "Theming", href: "#" },
+              { label: "Components", href: "#", children: [{ label: "Button", href: "#" }, { label: "Dialog", href: "#" }] },
+            ],
+          },
+        ]}
+      />
+    </div>
+  ),
+  InstallCommand: () => <div style={{ width: "100%" }}><UI.InstallCommand command="npm i @cobalt/ui" /></div>,
+
+  /* Sections */
+  HeroSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.HeroSection
+        variant="split"
+        eyebrow="cobalt Launcher"
+        title="All your games, one launcher."
+        description="Steam, Epic, GOG and more in a single library — with mods, clips and friends."
+        actions={<UI.Inline><UI.Button variant="primary">Join waitlist</UI.Button><UI.Button variant="ghost">See screenshots</UI.Button></UI.Inline>}
+        media={<UI.ProductWindow title="Library"><img src="/examples/library.webp" alt="" /></UI.ProductWindow>}
+      />
+    </div>
+  ),
+  FeatureSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.FeatureSection
+        eyebrow="Features"
+        title="One app instead of six"
+        variant="grid"
+        items={[
+          { icon: <Cloud size={18} />, title: "Cloud saves", description: "Pick up where you left off on any machine." },
+          { icon: <Users size={18} />, title: "Friends", description: "See who’s online across every store." },
+          { icon: <Zap size={18} />, title: "Clips", description: "Save the last few minutes with one hotkey." },
+        ]}
+      />
+    </div>
+  ),
+  StatsSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.StatsSection items={[
+        { label: "Stores supported", value: "12+", delta: "+2", trend: "up" },
+        { label: "Platforms", value: "3", trend: "flat" },
+        { label: "Clip buffer", value: "4K", delta: "144 fps", trend: "up" },
+        { label: "Price", value: "Free" },
+      ]} />
+    </div>
+  ),
+  TestimonialSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.TestimonialSection
+        quote="Finally one library that doesn’t feel like six launchers stapled together."
+        author="Nova Reyes"
+        authorRole="Closed preview"
+        avatar={<UI.Avatar alt="Nova Reyes" />}
+      />
+    </div>
+  ),
+  PricingSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.PricingSection
+        title="Simple pricing"
+        plans={[
+          { name: "Local", price: "Free", period: "forever", description: "Everything on your computer.", features: ["Library", "Clips", "Mods"], action: <UI.Button fullWidth>Join waitlist</UI.Button> },
+          { name: "Cloud", price: "$4", period: "/mo", description: "Extras that need our servers.", features: ["Cloud saves", "Cross-device", "Priority support"], highlighted: true, badge: "Soon", action: <UI.Button variant="primary" fullWidth>Notify me</UI.Button> },
+        ]}
+      />
+    </div>
+  ),
+  ComparisonSection: () => (
+    <div style={{ width: "100%", overflow: "auto" }}>
+      <UI.ComparisonSection
+        columns={["Local", "Cloud"]}
+        rows={[
+          { feature: "Unified library", values: [true, true] },
+          { feature: "Cloud saves", values: [false, true] },
+          { feature: "Price", values: ["Free", "$4/mo"] },
+        ]}
+      />
+    </div>
+  ),
+  FAQSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.FAQSection
+        title="Questions"
+        items={[
+          { value: "preview", title: "What is closed preview?", content: "cobalt works, but we’re only letting a few people in at a time." },
+          { value: "stores", title: "Does it replace Steam?", content: "No. Your games stay where you bought them." },
+          { value: "offline", title: "Does cobalt work offline?", content: "Games you’ve launched once stay available offline for 30 days." },
+        ]}
+      />
+    </div>
+  ),
+  CTASection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.CTASection
+        title="Get on the list"
+        description="Make a cobalt ID and you’re on the waitlist."
+        actions={<UI.Button variant="primary">Join waitlist</UI.Button>}
+      />
+    </div>
+  ),
+  DownloadSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.DownloadSection
+        title="Download"
+        platforms={[
+          { name: "Windows", description: "x64 · arm64", action: <UI.Button size="sm" variant="primary">Download</UI.Button> },
+          { name: "macOS", description: "Apple Silicon · Intel", action: <UI.Button size="sm">Download</UI.Button> },
+          { name: "Linux", description: ".AppImage · .deb", action: <UI.Button size="sm">Download</UI.Button> },
+        ]}
+      />
+    </div>
+  ),
+  AnnouncementSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.AnnouncementSection label="Release" action={<UI.Button size="sm" variant="ghost">Notes</UI.Button>}>
+        cobalt Launcher 0.9 — couch mode and clip buffer improvements.
+      </UI.AnnouncementSection>
+    </div>
+  ),
+  EditorialSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.EditorialSection eyebrow="Notes" title="Design" rail={<p>Updated Nov 2026</p>}>
+        <p>Cobalt should feel like a modern software company that happens to operate in gaming — premium, restrained, confident.</p>
+      </UI.EditorialSection>
+    </div>
+  ),
+  EcosystemSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.EcosystemSection
+        title="The cobalt family"
+        products={[
+          { name: <UI.ProductBrand product="Launcher" height={18} />, description: "Library, downloads, friends.", href: "#" },
+          { name: <UI.ProductBrand product="ID" height={18} />, description: "Accounts and security.", href: "#" },
+          { name: <UI.ProductBrand product="Stream" height={18} />, description: "Broadcast tools.", href: "#" },
+        ]}
+      />
+    </div>
+  ),
+  DocNavSection: () => (
+    <div style={{ width: "100%" }}>
+      <UI.DocNavSection
+        sidebar={<UI.DocSidebar groups={[{ title: "Docs", links: [{ label: "Install", href: "#", active: true }, { label: "Theming", href: "#" }] }]} />}
+      >
+        <UI.Heading level={3} size="md">Install</UI.Heading>
+        <UI.InstallCommand command="npm i github:cobalt-gg/webui" />
+      </UI.DocNavSection>
+    </div>
+  ),
+  FooterMega: () => (
+    <div style={{ width: "100%" }}>
+      <UI.FooterMega
+        brand={<UI.CobaltLogo variant="lockup" height={20} />}
+        description="One mark for every game, every account, every stream."
+        groups={[
+          { title: "Product", links: [{ label: "Launcher", href: "#" }, { label: "ID", href: "#" }] },
+          { title: "Company", links: [{ label: "Brand", href: "#" }, { label: "Support", href: "#" }] },
+        ]}
+        bottom={<span>© cobalt</span>}
+      />
+    </div>
+  ),
 };
 
 function Logo({ small }: { small?: boolean }) {
