@@ -23,7 +23,6 @@ import {
   Inline,
   NewsletterForm,
   PlatformAvailability,
-  ProductWindow,
 } from "@cobalt/ui";
 
 const SHOTS = [
@@ -208,7 +207,6 @@ export default function HomePage() {
           <div className="cl-hero-veil" aria-hidden="true" />
 
           <div className="cl-hero-copy cl-reveal is-in">
-            <CobaltLogo variant="lockup" height={36} className="cl-hero-brand" />
             <h1 className="cl-hero-title">All your games,<br />one launcher.</h1>
             <p className="cl-hero-lead">
               Steam, Epic, GOG and more in a single library — with mods, clips and friends.
@@ -262,9 +260,7 @@ export default function HomePage() {
               onClick={() => setLightbox(true)}
               aria-label={`Enlarge ${activeShot.label} screenshot`}
             >
-              <ProductWindow title={`cobalt — ${activeShot.label}`} platform="macos">
-                <img key={activeShot.id} src={activeShot.src} alt={activeShot.alt} className="cl-shot-img" />
-              </ProductWindow>
+              <img key={activeShot.id} src={activeShot.src} alt={activeShot.alt} className="cl-shot-img" />
             </button>
             <p className="cl-hero-caption">Real screenshots of cobalt on Windows. Click to enlarge.</p>
           </div>
@@ -334,9 +330,12 @@ export default function HomePage() {
               </div>
             </ScrollReveal>
             <ScrollReveal className="cl-features-preview">
-              <ProductWindow title={`cobalt — ${featureShot.label}`}>
-                <img key={featureShot.id + feature} src={featureShot.src} alt={featureShot.alt} className="cl-shot-img" />
-              </ProductWindow>
+              <img
+                key={featureShot.id + feature}
+                src={featureShot.src}
+                alt={featureShot.alt}
+                className="cl-feature-shot"
+              />
             </ScrollReveal>
           </div>
         </section>
